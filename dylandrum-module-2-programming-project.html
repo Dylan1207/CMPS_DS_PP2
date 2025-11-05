@@ -1,0 +1,159 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CMPS 260: Module 2 Programming Project</title>
+<style>* { font-family: monospace; }</style>
+<script>
+
+// NOTE: You must implement the data structures using the prototype approach.
+//       This is not what the book uses, so you have to convert it.
+//       See also: https://it.pointpark.edu/tutorials/no-prototype-vs-prototype/
+
+// NOTE: Please review the following links regularly:
+//       https://it.pointpark.edu/tutorials/arrays-vs-objects/
+//       https://it.pointpark.edu/tutorials/no-prototype-vs-prototype/
+//       https://it.pointpark.edu/tutorials/implementation-vs-interface/
+
+
+
+//---------//
+// Project //
+//---------//
+console.log("Project");
+
+// 1. Implement the stack data structure using the prototype.
+function Stack() {
+  this.items = [];
+}
+
+Stack.prototype.push = function(element) {
+  this.items.push(element);
+};
+
+Stack.prototype.pop = function() {
+  return this.items.pop();
+};
+
+Stack.prototype.peek = function() {
+  return this.items[this.items.length - 1];
+};
+
+Stack.prototype.isEmpty = function() {
+  return this.items.length === 0;
+};
+
+Stack.prototype.size = function() {
+  return this.items.length;
+};
+
+// 2. It is possible to use a stack to check if the number of parentheses in a
+//    string is balanced, meaning there are as many opening parentheses as
+//    closing ones. In addition, we can also make sure that each opening
+//    parenthesis precedes a closing parenthesis. Implement this algorithm.
+//    HINT: When encountering '(' push to the stack and when encountering ')'
+//    pop from the stack.
+
+function isBalanced(str) {
+  var stack = new Stack();
+  for (var i = 0; i < str.length; i++) {
+    var ch = str[i];
+    if (ch === "(") {
+      stack.push(ch);
+    } else if (ch === ")") {
+      if (stack.isEmpty()) {
+        return false;
+      }
+      stack.pop();
+    }
+  }
+  return stack.isEmpty();
+}
+
+// 3. Write a simple test program that shows your implementation in the
+//    previous question works.
+console.log(isBalanced("(())")); // should be true
+console.log(isBalanced("(()"));  //false
+console.log(isBalanced("())(")); //false
+console.log(isBalanced("()()")); //true
+
+// 4. Implement the queue data structure using the prototype.
+function Queue() {
+  this.items = [];
+}
+
+Queue.prototype.enqueue = function(element) {
+  this.items.push(element);
+};
+
+Queue.prototype.dequeue = function() {
+  return this.items.shift();
+};
+
+Queue.prototype.front = function() {
+  return this.items[0];
+};
+
+Queue.prototype.isEmpty = function() {
+  return this.items.length === 0;
+};
+
+Queue.prototype.size = function() {
+  return this.items.length;
+};
+
+// 5. Create a queue that stores edibles, that can be either fruits or
+//    vegetables. Use the constructor below to create the edible and store a
+//    few of each kind in the queue (at least 3 of each).
+
+function Edible(name, isFruit) {
+  this.name = name;
+  this.isFruit = isFruit; // if not fruit, it must be a vegetable
+  this.toString = function() {
+    return "Edible: " + this.name + " Fruit: " + this.isFruit;
+  };
+}
+
+var edibleQueue = new Queue();
+edibleQueue.enqueue(new Edible("Banana", true));
+edibleQueue.enqueue(new Edible("Green beans", false));
+edibleQueue.enqueue(new Edible("Apple", true));
+edibleQueue.enqueue(new Edible("Lettuce", false));
+edibleQueue.enqueue(new Edible("Blueberry", true));
+edibleQueue.enqueue(new Edible("Potato", false));
+
+// 6. Create two more queues: one for fruits and one for vegetables. For this
+//    question, only create them (and leave them empty).
+var fruitQueue = new Queue();
+var vegQueue = new Queue();
+
+// 7. Dequeue all the elements from the edible queue and enqueue them in the
+//    appropriate queue, either for fruits or vegetables.
+while (!edibleQueue.isEmpty()) {
+  var item = edibleQueue.dequeue();
+  if (item.isFruit) {
+    fruitQueue.enqueue(item);
+  } else {
+    vegQueue.enqueue(item);
+  }
+}
+
+// 8. Print the final contents to the console, showing that your code works.
+console.log("Fruits:");
+while (!fruitQueue.isEmpty()) {
+  console.log(fruitQueue.dequeue().toString());
+}
+
+console.log("Vegetables:");
+while (!vegQueue.isEmpty()) {
+  console.log(vegQueue.dequeue().toString());
+}
+
+
+
+</script>
+</head>
+<body>
+  See console!
+</body>
+</html>
